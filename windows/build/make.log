@@ -1,0 +1,127 @@
+Makefile:24: warning: overriding recipe for target 'docker-build-image-copy'
+../makefile.include:34: warning: ignoring old recipe for target 'docker-build-image-copy'
+./install-windows.sh
+---- 2026-11-13T10:17:54-05:00 install-windows.sh ----
+Waiting for /home/random/vrnetlab/windows/Windows11_Client_x64_en-us_26300_9457.iso to finish copying.
+ISO is complete (9047330816 bytes).
+sudo: a password is required
+Editions:
+  1	Windows 11 Home
+  2	Windows 11 Home N
+  3	Windows 11 Home Single Language
+  4	Windows 11 Education
+  5	Windows 11 Education N
+  6	Windows 11 Pro
+  7	Windows 11 Pro N
+  8	Windows 11 Pro Education
+  9	Windows 11 Pro Education N
+  10	Windows 11 Pro for Workstations
+  11	Windows 11 Pro N for Workstations
+Installing Windows 11 Pro
+Warning: creating filesystem with Joliet extensions but without Rock Ridge
+         extensions. It is highly recommended to add Rock Ridge.
+I: -input-charset not specified, using utf-8 (detected in locale settings)
+Total translation table size: 0
+Total rockridge attributes bytes: 0
+Total directory bytes: 0
+Path table size(bytes): 10
+Max brk space used 0
+188 extents written (0 MB)
+Formatting '/home/random/vrnetlab/windows/windows11.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 lazy_refcounts=off refcount_bits=16
+Phase 1: copy Windows onto the disk.
+Starting vTPM manufacturing as random:random @ Fri 13 Nov 2026 10:18:09 AM EST
+TPM is listening on Unix socket.
+Successfully activated PCR banks sha256 among sha1,sha256,sha384,sha512.
+Successfully authored TPM state.
+Ending vTPM manufacturing @ Fri 13 Nov 2026 10:18:09 AM EST
+  2026-11-13T10:18:09-05:00 qemu 207670 still running (0m)
+  2026-11-13T10:19:09-05:00 qemu 207670 still running (1m)
+  2026-11-13T10:20:09-05:00 qemu 207670 still running (2m)
+  2026-11-13T10:21:09-05:00 qemu 207670 still running (3m)
+  2026-11-13T10:22:09-05:00 qemu 207670 still running (4m)
+Phase 1 finished
+Phase 2: specialize, OOBE, 802.1X startup script, shutdown.
+  2026-11-13T10:23:09-05:00 qemu 207746 still running (0m)
+  2026-11-13T10:24:09-05:00 qemu 207746 still running (1m)
+  2026-11-13T10:25:09-05:00 qemu 207746 still running (2m)
+  2026-11-13T10:26:09-05:00 qemu 207746 still running (3m)
+  2026-11-13T10:27:09-05:00 qemu 207746 still running (4m)
+Phase 2 finished
+Compacting /home/random/vrnetlab/windows/windows11.qcow2
+Installed virtual size: 64 GiB (68719476736 bytes)
+disk size: 11.5 GiB
+make docker-image
+make[1]: Entering directory '/home/random/vrnetlab/windows'
+Makefile:24: warning: overriding recipe for target 'docker-build-image-copy'
+../makefile.include:34: warning: ignoring old recipe for target 'docker-build-image-copy'
+for IMAGE in windows11.qcow2; do \
+	echo "Making $IMAGE"; \
+	make IMAGE=$IMAGE docker-build; \
+	make IMAGE=$IMAGE docker-clean-build; \
+done
+Making windows11.qcow2
+make[2]: Entering directory '/home/random/vrnetlab/windows'
+Makefile:24: warning: overriding recipe for target 'docker-build-image-copy'
+../makefile.include:34: warning: ignoring old recipe for target 'docker-build-image-copy'
+--> Cleaning docker build context
+rm -f docker/*.qcow2* docker/*.tgz* docker/*.vmdk* docker/*.vdi* docker/*.iso docker/*.xml docker/*.bin
+rm -f docker/healthcheck.py docker/vrnetlab.py docker/test_vrnetlab.py
+Building docker image using windows11.qcow2 as vrnetlab/microsoft_windows:windows11
+make IMAGE=$IMAGE docker-build-image-copy
+make[3]: Entering directory '/home/random/vrnetlab/windows'
+Makefile:24: warning: overriding recipe for target 'docker-build-image-copy'
+../makefile.include:34: warning: ignoring old recipe for target 'docker-build-image-copy'
+cp "windows11.qcow2" docker/
+make[3]: Leaving directory '/home/random/vrnetlab/windows'
+(cd docker; docker build --build-arg http_proxy= --build-arg HTTP_PROXY= --build-arg https_proxy= --build-arg HTTPS_PROXY= --build-arg IMAGE=windows11.qcow2 --build-arg VERSION=windows11 --label "vrnetlab-version=$(git log -1 --format=format:"Commit: %H from %aD")" -t vrnetlab/microsoft_windows:windows11 .)
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 329B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/srl-labs/vrnetlab-base:0.3.0
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM ghcr.io/srl-labs/vrnetlab-base:0.3.0@sha256:57f36ae1cf44a78a6b2cad35a6276565c56edfd28e8160ae9a772929db28fd6d
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.46GB 5.1s
+#5 transferring context: 3.13GB 10.1s
+#5 transferring context: 4.80GB 15.1s
+#5 transferring context: 6.47GB 20.1s
+#5 transferring context: 8.13GB 25.1s
+#5 transferring context: 9.82GB 30.1s
+#5 transferring context: 11.49GB 35.1s
+#5 transferring context: 12.34GB 37.6s done
+#5 DONE 37.6s
+
+#6 [2/4] RUN apt-get update -qy     && apt-get install -y --no-install-recommends swtpm swtpm-tools     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 [3/4] COPY windows11.qcow2* /
+#7 DONE 5.3s
+
+#8 [4/4] COPY *.py /
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 24.2s done
+#9 writing image sha256:a39b7c7193f9990a1ec1ad2ae81c7dc6a2b74fc4a5019835d119a4a88bcf73c5 done
+#9 naming to docker.io/vrnetlab/microsoft_windows:windows11 0.0s done
+#9 DONE 24.2s
+make[2]: Leaving directory '/home/random/vrnetlab/windows'
+make[2]: Entering directory '/home/random/vrnetlab/windows'
+Makefile:24: warning: overriding recipe for target 'docker-build-image-copy'
+../makefile.include:34: warning: ignoring old recipe for target 'docker-build-image-copy'
+--> Cleaning docker build context
+rm -f docker/*.qcow2* docker/*.tgz* docker/*.vmdk* docker/*.vdi* docker/*.iso docker/*.xml docker/*.bin
+rm -f docker/healthcheck.py docker/vrnetlab.py docker/test_vrnetlab.py
+make[2]: Leaving directory '/home/random/vrnetlab/windows'
+make[1]: Leaving directory '/home/random/vrnetlab/windows'

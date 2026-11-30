@@ -1,0 +1,49 @@
+---- 2026-11-13T10:17:54-05:00 install-windows.sh ----
+Waiting for /home/random/vrnetlab/windows/Windows11_Client_x64_en-us_26300_9457.iso to finish copying.
+ISO is complete (9047330816 bytes).
+sudo: a password is required
+Editions:
+  1	Windows 11 Home
+  2	Windows 11 Home N
+  3	Windows 11 Home Single Language
+  4	Windows 11 Education
+  5	Windows 11 Education N
+  6	Windows 11 Pro
+  7	Windows 11 Pro N
+  8	Windows 11 Pro Education
+  9	Windows 11 Pro Education N
+  10	Windows 11 Pro for Workstations
+  11	Windows 11 Pro N for Workstations
+Installing Windows 11 Pro
+Warning: creating filesystem with Joliet extensions but without Rock Ridge
+         extensions. It is highly recommended to add Rock Ridge.
+I: -input-charset not specified, using utf-8 (detected in locale settings)
+Total translation table size: 0
+Total rockridge attributes bytes: 0
+Total directory bytes: 0
+Path table size(bytes): 10
+Max brk space used 0
+188 extents written (0 MB)
+Formatting '/home/random/vrnetlab/windows/windows11.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=68719476736 lazy_refcounts=off refcount_bits=16
+Phase 1: copy Windows onto the disk.
+Starting vTPM manufacturing as random:random @ Fri 13 Nov 2026 10:18:09 AM EST
+TPM is listening on Unix socket.
+Successfully activated PCR banks sha256 among sha1,sha256,sha384,sha512.
+Successfully authored TPM state.
+Ending vTPM manufacturing @ Fri 13 Nov 2026 10:18:09 AM EST
+  2026-11-13T10:18:09-05:00 qemu 207670 still running (0m)
+  2026-11-13T10:19:09-05:00 qemu 207670 still running (1m)
+  2026-11-13T10:20:09-05:00 qemu 207670 still running (2m)
+  2026-11-13T10:21:09-05:00 qemu 207670 still running (3m)
+  2026-11-13T10:22:09-05:00 qemu 207670 still running (4m)
+Phase 1 finished
+Phase 2: specialize, OOBE, 802.1X startup script, shutdown.
+  2026-11-13T10:23:09-05:00 qemu 207746 still running (0m)
+  2026-11-13T10:24:09-05:00 qemu 207746 still running (1m)
+  2026-11-13T10:25:09-05:00 qemu 207746 still running (2m)
+  2026-11-13T10:26:09-05:00 qemu 207746 still running (3m)
+  2026-11-13T10:27:09-05:00 qemu 207746 still running (4m)
+Phase 2 finished
+Compacting /home/random/vrnetlab/windows/windows11.qcow2
+Installed virtual size: 64 GiB (68719476736 bytes)
+disk size: 11.5 GiB
