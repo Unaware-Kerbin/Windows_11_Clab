@@ -88,6 +88,8 @@ WIN_ISO=/srv/iso/Win11.iso make build
 
 If several ISOs are in this directory and `WIN_ISO` is unset, the script uses the first name in sorted order and says so.
 
+The installer uses `isoinfo` to read the expected size from the ISO header. Start the installer once the header is readable. It waits up to three hours for the file to reach the declared size, then checks the size again after 15 seconds. If the expected size cannot be read, the installer exits with an error.
+
 ## How the guest is installed
 
 The install is unattended. `answer/make-unattend.py` writes `autounattend.xml`, and `genisoimage` packs it with `install.cmd` and `enable-dot1x.ps1` into `build/answer.iso`.

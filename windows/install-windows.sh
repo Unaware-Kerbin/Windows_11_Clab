@@ -93,18 +93,27 @@ iso_bytes() {
     isoinfo -d -i "$1" | awk '/^Volume size is:/ {printf "%.0f\n", $4 * 2048}'
 }
 
+if ! expected_bytes=$(iso_bytes "$ISO") || [[ ! $expected_bytes =~ ^[1-9][0-9]*$ ]]; then
+    echo "Could not read the expected size of $ISO. Check that isoinfo is installed and the file has a valid ISO header."
+    exit 1
+fi
+
 echo "Waiting for $ISO to finish copying."
 deadline=$((SECONDS + 3 * 3600))
-until [[ $(stat -c %s "$ISO") -ge $(iso_bytes "$ISO") ]]; do
+while true; do
+    copied_bytes=$(stat -c %s "$ISO")
+    if (( copied_bytes >= expected_bytes )); then
+        break
+    fi
     if (( SECONDS > deadline )); then
-        echo "Timed out waiting for the ISO to reach $(iso_bytes "$ISO") bytes."
+        echo "Timed out waiting for the ISO to reach $expected_bytes bytes."
         exit 1
     fi
-    echo "  $(date -Is) $(stat -c %s "$ISO") / $(iso_bytes "$ISO")"
+    echo "  $(date -Is) $copied_bytes / $expected_bytes"
     sleep 20
 done
 sleep 15
-if [[ $(stat -c %s "$ISO") -lt $(iso_bytes "$ISO") ]]; then
+if (( $(stat -c %s "$ISO") < expected_bytes )); then
     echo "ISO shrank or is still short after the settle wait."
     exit 1
 fi
